@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* BHMS Design System - Dark Green & Maize */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 158 60% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 158 60% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 158 60% 8%;
+
+    /* Dark Green #0B3D2E */
+    --primary: 158 70% 14%;
+    --primary-foreground: 45 100% 96%;
+    --primary-glow: 158 50% 25%;
+
+    /* Maize Yellow #FFD24F */
+    --secondary: 45 100% 65%;
+    --secondary-foreground: 158 70% 14%;
+
+    --muted: 150 15% 96%;
+    --muted-foreground: 158 15% 40%;
+
+    --accent: 45 100% 65%;
+    --accent-foreground: 158 70% 14%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 38%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 95% 55%;
+    --warning-foreground: 158 70% 14%;
+
+    --info: 210 90% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 150 15% 90%;
+    --input: 150 15% 90%;
+    --ring: 158 70% 14%;
+
+    --radius: 0.875rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(158 70% 14%), hsl(158 55% 22%));
+    --gradient-accent: linear-gradient(135deg, hsl(45 100% 65%), hsl(45 100% 55%));
+    --gradient-hero: linear-gradient(135deg, hsl(158 70% 14%) 0%, hsl(158 55% 22%) 60%, hsl(45 90% 55%) 140%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(158 30% 10% / 0.05);
+    --shadow-md: 0 4px 12px -2px hsl(158 30% 10% / 0.08);
+    --shadow-lg: 0 12px 32px -8px hsl(158 40% 12% / 0.15);
+    --shadow-glow: 0 8px 30px -8px hsl(158 70% 14% / 0.35);
+
+    /* Sidebar */
+    --sidebar-background: 158 70% 14%;
+    --sidebar-foreground: 45 30% 92%;
+    --sidebar-primary: 45 100% 65%;
+    --sidebar-primary-foreground: 158 70% 14%;
+    --sidebar-accent: 158 55% 20%;
+    --sidebar-accent-foreground: 45 100% 96%;
+    --sidebar-border: 158 50% 22%;
+    --sidebar-ring: 45 100% 65%;
+
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 158 30% 7%;
+    --foreground: 45 30% 95%;
+
+    --card: 158 28% 10%;
+    --card-foreground: 45 30% 95%;
+
+    --popover: 158 28% 10%;
+    --popover-foreground: 45 30% 95%;
+
+    --primary: 45 100% 65%;
+    --primary-foreground: 158 70% 14%;
+    --primary-glow: 45 100% 75%;
+
+    --secondary: 158 55% 22%;
+    --secondary-foreground: 45 100% 96%;
+
+    --muted: 158 25% 14%;
+    --muted-foreground: 150 15% 65%;
+
+    --accent: 45 100% 65%;
+    --accent-foreground: 158 70% 14%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 65% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 95% 60%;
+    --warning-foreground: 158 70% 14%;
+
+    --info: 210 90% 60%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 158 25% 18%;
+    --input: 158 25% 18%;
+    --ring: 45 100% 65%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(158 60% 16%), hsl(158 45% 24%));
+    --gradient-accent: linear-gradient(135deg, hsl(45 100% 65%), hsl(45 100% 55%));
+    --gradient-hero: linear-gradient(135deg, hsl(158 60% 12%) 0%, hsl(158 50% 20%) 60%, hsl(45 80% 50%) 140%);
+
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 12px -2px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 12px 32px -8px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 8px 30px -8px hsl(45 100% 65% / 0.25);
+
+    --sidebar-background: 158 35% 9%;
+    --sidebar-foreground: 45 30% 92%;
+    --sidebar-primary: 45 100% 65%;
+    --sidebar-primary-foreground: 158 70% 14%;
+    --sidebar-accent: 158 30% 14%;
+    --sidebar-accent-foreground: 45 100% 96%;
+    --sidebar-border: 158 30% 16%;
+    --sidebar-ring: 45 100% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .card-elevated {
+    @apply rounded-2xl border bg-card shadow-[var(--shadow-md)] transition-[var(--transition-base)];
+  }
+  .card-elevated:hover {
+    box-shadow: var(--shadow-lg);
+  }
+}
